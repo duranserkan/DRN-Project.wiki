@@ -1,11 +1,11 @@
 As described in the README.md of DRN-Project, this project wants create good tools, processes and apps that are easy to use and solve actual problems without creating complexity.
 
-> Distributed Reliable .Net project aims to provide somewhat opinionated design and out of the box solutions to enterprise application > development. Expected result is spending less time on wiring while getting better maintainability and observability. The project benefits from the best practices, open source solutions and personal production experience. This project is about managing software complexity, architecting good solutions and a promise to deliver a good software.
+> Distributed Reliable .Net project aims to provide somewhat opinionated design and out of the box solutions to enterprise application development. Expected result is spending less time on wiring while getting better maintainability and observability. The project benefits from the best practices, open source solutions and personal production experience. This project is about managing software complexity, architecting good solutions and a promise to deliver a good software.
 
 To do so, this project promises to follow best practices, processes solutions. As a proof of commitment, followings are already done and ready to use.
 
 * Fast and effective Continuous Integration pipeline with SonarQube support.
-* Chiseled secure docker images with https support
+* Chiseled secure .net docker images with https support
 * DRN.Framework 0.1.0 is released 
   * [DRN.Framework.Testing](https://www.nuget.org/packages/DRN.Framework.Testing/#readme-body-tab)
     * Comes with DTT(Duran's Testing Technique). With DTT, any developer can write clean and hassle-free unit and integration tests without complexity
