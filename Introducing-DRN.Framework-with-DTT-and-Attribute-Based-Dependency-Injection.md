@@ -65,8 +65,6 @@ With the help of test context, integration tests can be written easily with foll
 
 ### Attribute based dependency injection
 
-Attribute base
-
 Example attribute usage:
 ```csharp
 [Transient<IIndependent>]
