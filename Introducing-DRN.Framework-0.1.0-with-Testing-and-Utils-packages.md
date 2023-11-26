@@ -17,7 +17,7 @@ To do so, this project promises to follow best practices, processes solutions. A
     * Comes with attribute based dependency injection and validation support
   * [DRN.Framework.SharedKernel](https://www.nuget.org/packages/DRN.Framework.SharedKernel/) 
 
-DRN-Project promises to deliver full `DRN.Framework` and `DRN.Nexus` service to easily develop reliable applications with version 1.0.0
+With version 1.0.0, DRN-Project promises to deliver full `DRN.Framework` and `DRN.Nexus` service features that described in roadmap.
 
 ## DRN.Framework 
 Example usages are shown as below. More detailed information can be found in well documented nuget README.md files of each package.
