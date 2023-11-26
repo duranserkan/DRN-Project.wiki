@@ -1,24 +1,30 @@
+[![wiki](https://img.shields.io/badge/Doc-Roadmap-yellowgreen)](https://github.com/duranserkan/DRN-Project/blob/master/ROADMAP.md)
+[![Nuget](https://img.shields.io/nuget/dt/DRN.Framework.Testing?logo=Nuget&label=DRN.Framework.Testing)](https://nuget.org/packages/DRN.Framework.Testing/) 
+[![Nuget](https://img.shields.io/nuget/dt/DRN.Framework.Utils?logo=Nuget&label=DRN.Framework.Utils)](https://nuget.org/packages/DRN.Framework.Utils/)
+
 As described in the README.md of DRN-Project, this project wants create good tools, processes and apps that are easy to use and solve actual problems without creating complexity.
 
 > Distributed Reliable .Net project aims to provide somewhat opinionated design and out of the box solutions to enterprise application development. Expected result is spending less time on wiring while getting better maintainability and observability. The project benefits from the best practices, open source solutions and personal production experience. This project is about managing software complexity, architecting good solutions and a promise to deliver a good software.
 
 To do so, this project promises to follow best practices, processes solutions. As a proof of commitment, followings are already done and ready to use.
 
-* Fast and effective Continuous Integration pipeline with SonarQube support.
+* Fast and effective Continuous Integration pipeline with SonarCloud support.
 * Chiseled secure .net docker images with https support
 * DRN.Framework 0.1.0 is released 
   * [DRN.Framework.Testing](https://www.nuget.org/packages/DRN.Framework.Testing/#readme-body-tab)
     * Comes with DTT(Duran's Testing Technique). With DTT, any developer can write clean and hassle-free unit and integration tests without complexity
   * [DRN.Framework.Utils](https://www.nuget.org/packages/DRN.Framework.Utils/#readme-body-tab)
-    * Comes with attribute based dependency injection support
+    * Comes with attribute based dependency injection and validation support
   * [DRN.Framework.SharedKernel](https://www.nuget.org/packages/DRN.Framework.SharedKernel/) 
 
+DRN-Project promises to deliver full `DRN.Framework` and `DRN.Nexus` service to easily develop reliable applications with version 1.0.0
+
 ## DRN.Framework 
-Example usages are shown as below. More detailed information can be found in well documented nuget README.md files of each package. Links are already above.
+Example usages are shown as below. More detailed information can be found in well documented nuget README.md files of each package.
 
 ### DTT example
 DTT(Duran's Testing Technique) is developed upon following 2 idea:
-* Writing a test, providing settings and data to it should be easy, effective and encouraging as much as possible
+* Writing a unit or integration test, providing settings and data to it should be easy, effective and encouraging as much as possible
 * A test should test actual usage as much as possible.
 
 ```csharp
@@ -30,7 +36,7 @@ DTT(Duran's Testing Technique) is developed upon following 2 idea:
         //Context wraps service provider and automagically replaces actual dependencies with auto inlined dependencies
         var dependentService = context.GetRequiredService<DependentService>();
         
-        autoInlinedDependency.Max.Returns(int.MaxValue); //dependency is mocked by NSubstitute
+        autoInlinedDependency.Max.Returns(int.MaxValue); //dependency is already mocked by NSubstitute
         dependentService.Max.Should().Be(int.MaxValue); //That is all. It is clean and effective 
     }
 ```
@@ -89,9 +95,21 @@ public static class InfraModule
 }
 ```
 
-Services resolution for attribute based services can be validated with single line to fail fast if there is any resolution problem.
+Service resolution for attribute based services can be validated with single line to fail fast if there is any resolution problem.
 ```csharp
 serviceProvider.ValidateServicesAddedByAttributes();
+```
+
+Writing a service resolution test against your dependencies is very easy with DTT and attribute based injection:
+```csharp
+    [Theory]
+    [DataInlineContext]
+    public void Validate_Nexus_Dependencies(TestContext context)
+    {
+        context.ServiceCollection.AddNexusApplicationServices();
+        context.ServiceCollection.AddNexusInfraServices();
+        context.ValidateServices();
+    }
 ```
 
 To inject a dependency following attributes can be used:
