@@ -6,7 +6,7 @@ As described in the README.md of DRN-Project, this project wants create good too
 
 > Distributed Reliable .Net project aims to provide somewhat opinionated design and out of the box solutions to enterprise application development. Expected result is spending less time on wiring while getting better maintainability and observability. The project benefits from the best practices, open source solutions and personal production experience. This project is about managing software complexity, architecting good solutions and a promise to deliver a good software.
 
-To do so, this project promises to follow best practices, processes solutions. As a proof of commitment, followings are already done and ready to use.
+To do so, this project promises to follow best practices, processes and solutions. As a proof of commitment, followings are already done and ready to use.
 
 * Fast and effective Continuous Integration pipeline with SonarCloud support.
 * Chiseled secure .net docker images with https support
