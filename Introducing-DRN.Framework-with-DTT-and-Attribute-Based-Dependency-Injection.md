@@ -22,7 +22,7 @@ With version 1.0.0, DRN-Project promises to deliver full `DRN.Framework` and `DR
 ## DRN.Framework 
 Example usages are shown as below. More detailed information can be found in well documented nuget README.md files of each package.
 
-### DTT example
+### DTT
 DTT(Duran's Testing Technique) is developed upon following 2 idea:
 * Writing a unit or integration test, providing settings and data to it should be easy, effective and encouraging as much as possible
 * A test should test actual usage as much as possible.
@@ -63,7 +63,7 @@ With the help of test context, integration tests can be written easily with foll
 2. Test containers can be used as actual dependencies instead of mocking them.
 3. With FactDebuggerOnly and TheoryDebuggerOnly attributes, cautiously written tests can use real databases and dependencies to debug production usage.
 
-### Attribute based dependency injection example
+### Attribute based dependency injection
 
 Attribute base
 
