@@ -63,6 +63,20 @@ With the help of test context, integration tests can be written easily with foll
 2. Test containers can be used as actual dependencies instead of mocking them.
 3. With FactDebuggerOnly and TheoryDebuggerOnly attributes, cautiously written tests can use real databases and dependencies to debug production usage.
 
+> [!NOTE]  
+> Data context and auto attributes unified into:
+>  * DataInlineAttribute
+>  * DataMemberAttribute
+>  * DataSelfAttribute 
+> 
+> Following old data attributes removed with v0.2.0:
+>  * DataInlineAutoAttribute
+>  * DataInlineContextAttribute
+>  * DataMemberAutoAttribute
+>  * DataMemberContextAttribute
+>  * DataSelfAutoAttribute
+>  * DataSelfContextAttribute
+
 ### Attribute based dependency injection
 
 Example attribute usage:
