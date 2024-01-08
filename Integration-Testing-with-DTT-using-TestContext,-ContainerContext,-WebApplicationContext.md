@@ -62,7 +62,7 @@ public static class ApplicationModule //Can be defined in Application Layer or i
 > DRN.Framework.Testing v0.2.0 introduces 2 innovative and effective features, `ContainerContext` and `WebApplicationContext` on top of `TestContext`. This makes the best unit and integration testing solution even better.
 
 ## ContainerContext
-With `ContainerContext` and conventions you can easily write effective integration tests against your database dependencies 
+With `ContainerContext` and conventions, you can easily write effective integration tests against your database dependencies 
 ```csharp
     [Theory]
     [DataInline]
