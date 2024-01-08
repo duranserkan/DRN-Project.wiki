@@ -56,28 +56,6 @@ public static class ApplicationModule //Can be defined in Application Layer or i
         serviceCollection.AddTransient<DependentService>(); //dependent service uses IMockable and Max property returns dependency's Max value
     }
 }
-
-public interface IMockable
-{
-    public int Max { get; }
-}
-
-public class ToBeRemovedService : IMockable
-{
-    public int Max { get; set; }
-}
-
-public class DependentService : IMockable
-{
-    private readonly IMockable _mockable;
-
-    public DependentService(IMockable mockable)
-    {
-        _mockable = mockable;
-    }
-
-    public int Max => _mockable.Max;
-}
 ```
 
 > [!IMPORTANT]  
