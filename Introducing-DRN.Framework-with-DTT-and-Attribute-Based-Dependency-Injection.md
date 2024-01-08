@@ -29,7 +29,7 @@ DTT(Duran's Testing Technique) is developed upon following 2 idea:
 
 ```csharp
     [Theory]
-    [DataInlineContext]
+    [DataInline]
     public void DataInlineContextDemonstration(TestContext context, IMockable autoInlinedDependency)
     {
         context.ServiceCollection.AddApplicationServices();
@@ -42,8 +42,8 @@ DTT(Duran's Testing Technique) is developed upon following 2 idea:
 ```
 ```csharp
     [Theory]
-    [DataInlineContext("data.txt", "Atatürk")]
-    [DataInlineContext("alternateData.txt", "Father of Turks")]
+    [DataInline("data.txt", "Atatürk")]
+    [DataInline("alternateData.txt", "Father of Turks")]
     public void TestContext_Should_Return_Test_Specific_Data(TestContext context, string dataPath, string data)
     {
         //data file can be found in the same folder with test file, in the global Data folder or Data folder that stays in the same folder with test file
@@ -101,7 +101,7 @@ serviceProvider.ValidateServicesAddedByAttributes();
 Writing a service resolution test against your dependencies is very easy with DTT and attribute based injection:
 ```csharp
     [Theory]
-    [DataInlineContext]
+    [DataInline]
     public void Validate_Nexus_Dependencies(TestContext context)
     {
         context.ServiceCollection.AddNexusApplicationServices();
